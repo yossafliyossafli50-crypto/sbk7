@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230b0b0d'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23ef1b2d' stroke-width='4'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='Arial' font-size='18' font-weight='700' fill='white'%3ESBK7%3C/text%3E%3C/svg%3E">
+  <title>SBK7 | حسابات فري فاير</title>
+  <meta name="description" content="متجر SBK7 لعرض حسابات فري فاير المتاحة للشراء.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080809;
+      --panel: #131315;
+      --panel-2: #1b1213;
+      --red: #ef1b2d;
+      --red-dark: #a90816;
+      --text: #f7f7f8;
+      --muted: #b9b3b5;
+      --line: #3a2224;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "Cairo", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 50% -180px, rgba(183, 9, 23, .38), transparent 470px),
+        linear-gradient(180deg, #100608 0, var(--bg) 520px);
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .shell {
+      width: min(1120px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    .hero {
+      min-height: 320px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 48px 0 28px;
+    }
+
+    .brand-mark {
+      width: 138px;
+      aspect-ratio: 1;
+      border: 3px solid var(--red);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      background:
+        radial-gradient(circle at 50% 43%, #ef2634 0 11%, transparent 12%),
+        linear-gradient(135deg, #260609, #090909);
+      box-shadow: 0 0 0 8px rgba(239, 27, 45, .12), 0 0 52px rgba(239, 27, 45, .42);
+      position: relative;
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 42px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--red);
+      transform: rotate(-35deg);
+      box-shadow: 0 14px 0 rgba(239, 27, 45, .7);
+    }
+    .brand-mark::before { left: 18px; bottom: 32px; }
+    .brand-mark::after { right: 18px; top: 32px; transform: rotate(145deg); }
+
+    .brand-mark span {
+      font-size: 2.15rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-shadow: 3px 3px 0 #8d0a14;
+      z-index: 1;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3.25rem);
+      line-height: 1.25;
+      text-shadow: 0 0 24px rgba(239, 27, 45, .55);
+    }
+
+    .hero p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 5px 14px;
+      border-block: 1px solid rgba(239, 27, 45, .55);
+      color: #fff;
+      font-size: .9rem;
+    }
+
+    section { padding: 18px 0 40px; }
+    section h2 {
+      margin: 0 0 18px;
+      text-align: center;
+      font-size: clamp(1.55rem, 4vw, 2rem);
+    }
+    section h2::after {
+      content: "";
+      display: block;
+      width: 74px;
+      height: 4px;
+      margin: 5px auto 0;
+      background: var(--red);
+      transform: skewX(-35deg);
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1fr 190px 190px;
+      gap: 10px;
+      max-width: 760px;
+      margin: 0 auto 22px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid #4b292b;
+      border-radius: 10px;
+      outline: none;
+      color: var(--text);
+      background: #101011;
+      padding: 9px 12px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(239, 27, 45, .12);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(145deg, #1b1011, #0f0f11);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .28);
+      transition: transform .2s, border-color .2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(239, 27, 45, .75); }
+
+    .preview {
+      height: 210px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(150deg, transparent 55%, rgba(239, 27, 45, .78) 56%, transparent 57%),
+        linear-gradient(180deg, #561018, #181011);
+    }
+    .preview::before {
+      content: "";
+      position: absolute;
+      width: 135px;
+      height: 135px;
+      right: 50%;
+      bottom: -24px;
+      transform: translateX(50%);
+      border: 8px solid #1d1b20;
+      border-radius: 46% 46% 38% 38%;
+      background:
+        linear-gradient(155deg, transparent 0 42%, #080808 43% 54%, transparent 55%),
+        linear-gradient(135deg, #d01928 0 48%, #f6f4ec 49% 62%, #b50c1a 63%);
+      box-shadow: 0 0 40px rgba(239, 27, 45, .35);
+    }
+    .preview::after {
+      content: attr(data-code);
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      padding: 3px 9px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      background: rgba(0,0,0,.55);
+      color: #fff;
+      font-size: .76rem;
+      direction: ltr;
+    }
+
+    .card-body { padding: 14px; }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card h3 { margin: 0; font-size: 1.2rem; }
+    .status {
+      flex: none;
+      color: #fff;
+      border-radius: 999px;
+      background: #28a745;
+      padding: 3px 9px;
+      font-size: .72rem;
+      font-weight: 700;
+    }
+    .status.sold { background: #777; }
+    .price {
+      display: block;
+      margin: 8px 0;
+      color: #ff5a66;
+      font-size: 1.55rem;
+      font-weight: 900;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 36px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+    .meta span {
+      padding: 2px 8px;
+      border: 1px solid #3a292a;
+      border-radius: 999px;
+    }
+
+    .buy {
+      width: 100%;
+      min-height: 44px;
+      margin-top: 10px;
+      border: 0;
+      border-radius: 10px;
+      color: #fff;
+      background: linear-gradient(90deg, var(--red-dark), var(--red));
+      box-shadow: 0 5px 18px rgba(239, 27, 45, .22);
+      font-weight: 800;
+    }
+    .buy:disabled { cursor: not-allowed; filter: grayscale(.8); opacity: .6; }
+
+    .sell-box {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #111012;
+      padding: 18px;
+    }
+    .sell-box textarea { min-height: 110px; resize: vertical; }
+    .sell-box button { min-height: 48px; }
+
+    footer {
+      border-top: 1px solid #241516;
+      color: #7f7779;
+      text-align: center;
+      padding: 22px 16px 30px;
+      font-size: .84rem;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      padding: 30px;
+    }
+
+    :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+    @media (max-width: 850px) {
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filters { grid-template-columns: 1fr 1fr; }
+      .filters input { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 560px) {
+      .shell { width: min(100% - 20px, 1120px); }
+      .hero { min-height: 290px; padding-top: 34px; }
+      .brand-mark { width: 112px; }
+      .cards { grid-template-columns: 1fr; }
+      .preview { height: 230px; }
+      .filters { grid-template-columns: 1fr; }
+      .filters input { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div>
+        <div class="brand-mark" aria-label="SBK7"><span>SBK7</span></div>
+        <h1>حسابات فري فاير</h1>
+        <p>اختيارات مميزة بأسعار واضحة</p>
+        <div class="hero-tag">متجر SBK7</div>
+      </div>
+    </header>
+
+    <section class="shell" id="accounts">
+      <h2>الحسابات المتاحة</h2>
+      <div class="filters">
+        <input id="search" type="search" placeholder="ابحث برقم الحساب أو المواصفات">
+        <select id="priceFilter" aria-label="تصفية حسب السعر">
+          <option value="all">كل الأسعار</option>
+          <option value="low">أقل من 1000 ج</option>
+          <option value="mid">1000 - 2500 ج</option>
+          <option value="high">أكثر من 2500 ج</option>
+        </select>
+        <select id="levelFilter" aria-label="تصفية حسب المستوى">
+          <option value="all">كل المستويات</option>
+          <option value="diamond">الماس</option>
+          <option value="heroic">هيرويك</option>
+          <option value="elite">Elite</option>
+        </select>
+      </div>
+      <div class="cards" id="accountList"></div>
+    </section>
+
+    <section class="shell" id="sell">
+      <h2>بيع حسابك</h2>
+      <form class="sell-box" id="sellForm">
+        <input name="name" required aria-label="اسمك" placeholder="الاسم">
+        <input name="phone" required aria-label="رقم هاتفك" placeholder="رقم الهاتف" inputmode="tel">
+        <textarea name="details" required aria-label="تفاصيل الحساب" placeholder="اكتب مستوى الحساب، سعره، والمميزات"></textarea>
+        <button class="buy" type="submit">إرسال عرض البيع عبر واتساب</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> SBK7 - جميع الحقوق محفوظة</footer>
+
+  <script>
+    const accounts = [
+      { code: "SBK-101", title: "حساب أسطوري", price: 3200, level: "heroic", tags: ["هيرويك", "أسلحة نادرة", "فيسبوك"] },
+      { code: "SBK-102", title: "حساب الماس", price: 1450, level: "diamond", tags: ["الماس", "حزمة نادرة", "جوجل"] },
+      { code: "SBK-103", title: "حساب مميز", price: 850, level: "elite", tags: ["Elite", "بدلات متعددة", "فيسبوك"] },
+      { code: "SBK-104", title: "حساب سكنات", price: 2100, level: "diamond", tags: ["الماس", "سكنات نادرة", "جوجل"] },
+      { code: "SBK-105", title: "حساب محترف", price: 4800, level: "heroic", tags: ["هيرويك", "حيوانات نادرة", "فيسبوك"] },
+      { code: "SBK-106", title: "حساب اقتصادي", price: 650, level: "elite", tags: ["Elite", "دروع نادرة", "جوجل"] }
+    ];
+
+    const accountList = document.querySelector("#accountList");
+    const search = document.querySelector("#search");
+    const priceFilter = document.querySelector("#priceFilter");
+    const levelFilter = document.querySelector("#levelFilter");
+
+    function formatPrice(price) {
+      return new Intl.NumberFormat("ar-EG").format(price) + " ج";
+    }
+
+    function matchesPrice(price) {
+      if (priceFilter.value === "low") return price < 1000;
+      if (priceFilter.value === "mid") return price >= 1000 && price <= 2500;
+      if (priceFilter.value === "high") return price > 2500;
+      return true;
+    }
+
+    function render() {
+      const query = search.value.trim().toLowerCase();
+      const filtered = accounts.filter(account => {
+        const searchable = [account.code, account.title, account.level, ...account.tags].join(" ").toLowerCase();
+        return searchable.includes(query)
+          && matchesPrice(account.price)
+          && (levelFilter.value === "all" || account.level === levelFilter.value);
+      });
+
+      if (!filtered.length) {
+        accountList.innerHTML = '<div class="empty">لا توجد حسابات مطابقة لبحثك</div>';
+        return;
+      }
+
+      accountList.innerHTML = filtered.map(account => `
+        <article class="card">
+          <div class="preview" data-code="${account.code}" role="img" aria-label="${account.title}"></div>
+          <div class="card-body">
+            <div class="card-head">
+              <h3>${account.title}</h3>
+              <span class="status">متاح</span>
+            </div>
+            <b class="price">${formatPrice(account.price)}</b>
+            <div class="meta">${account.tags.map(tag => `<span>${tag}</span>`).join("")}</div>
+            <button class="buy" data-code="${account.code}" type="button">اطلب الحساب</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openWhatsApp(message) {
+      window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank", "noopener");
+    }
+
+    accountList.addEventListener("click", event => {
+      const button = event.target.closest(".buy");
+      if (!button) return;
+      const account = accounts.find(item => item.code === button.dataset.code);
+      openWhatsApp(`مرحبًا SBK7، أرغب في شراء الحساب ${account.code} - ${account.title} بسعر ${formatPrice(account.price)}.`);
+    });
+
+    document.querySelector("#sellForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const message = [
+        "عرض بيع حساب جديد",
+        `الاسم: ${data.get("name")}`,
+        `الهاتف: ${data.get("phone")}`,
+        `التفاصيل: ${data.get("details")}`
+      ].join("\n");
+      openWhatsApp(message);
+    });
+
+    search.addEventListener("input", render);
+    priceFilter.addEventListener("change", render);
+    levelFilter.addEventListener("change", render);
+    document.querySelector("#year").textContent = new Date().getFullYear();
+    render();
+  </script>
+</body>
+</html>
